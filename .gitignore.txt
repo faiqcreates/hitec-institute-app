@@ -1,0 +1,14 @@
+# Node
+backend/node_modules/
+backend/.env
+
+# Android
+android/.gradle/
+android/.idea/
+android/local.properties
+android/*.iml
+android/app/build/
+android/build/
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
