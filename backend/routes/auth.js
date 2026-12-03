@@ -3,13 +3,17 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { body, validationResult } = require('express-validator');
 const pool = require('../config/db');
+const authenticate = require('../middleware/auth');
+const requireRole = require('../middleware/role');
 require('dotenv').config();
 
 const router = express.Router();
 
-// POST /api/auth/register  (admin creates accounts in production; open here for dev/testing)
+// POST /api/auth/register - only a logged-in admin can create accounts
 router.post(
   '/register',
+  authenticate,
+  requireRole('admin'),
   [
     body('fullName').notEmpty(),
     body('email').isEmail(),

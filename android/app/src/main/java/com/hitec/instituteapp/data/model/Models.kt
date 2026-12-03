@@ -1,5 +1,7 @@
 package com.hitec.instituteapp.data.model
 
+import com.google.gson.annotations.SerializedName
+
 data class LoginRequest(
     val email: String,
     val password: String
@@ -23,8 +25,8 @@ data class Announcement(
     val id: Int,
     val title: String,
     val body: String,
-    val postedByName: String,
-    val createdAt: String
+    @SerializedName("posted_by_name") val postedByName: String,
+    @SerializedName("created_at") val createdAt: String
 )
 
 data class NewAnnouncementRequest(
@@ -35,18 +37,18 @@ data class NewAnnouncementRequest(
 
 data class TimetableEntry(
     val id: Int,
-    val classId: Int,
+    @SerializedName("class_id") val classId: Int,
     val subject: String,
-    val dayOfWeek: String,
-    val startTime: String,
-    val endTime: String,
+    @SerializedName("day_of_week") val dayOfWeek: String,
+    @SerializedName("start_time") val startTime: String,
+    @SerializedName("end_time") val endTime: String,
     val room: String?
 )
 
 data class AttendanceRecord(
     val id: Int,
-    val studentId: Int,
-    val className: String,
+    @SerializedName("student_id") val studentId: Int,
+    @SerializedName("class_name") val className: String,
     val date: String,
     val status: String // present | absent | leave
 )

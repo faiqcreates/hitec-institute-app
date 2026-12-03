@@ -26,12 +26,24 @@ npm run dev
 ```
 Server starts on `http://localhost:5000`. Test it: `GET http://localhost:5000/api/health` → `{"status":"ok"}`.
 
-Create your first accounts via Postman (or curl) since there's no signup UI yet — admin creates
-student/teacher accounts in production:
+Create the first admin (use your own email and a strong password):
+```bash
+npm run create-admin -- "Admin Name" admin@example.com "your-password"
+```
+
+Only a logged-in admin can create other accounts. Log in as the admin to get a token:
+```bash
+curl -X POST http://localhost:5000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@example.com","password":"your-password"}'
+```
+
+Then use that token to create a student:
 ```bash
 curl -X POST http://localhost:5000/api/auth/register \
   -H "Content-Type: application/json" \
-  -d '{"fullName":"Ali Khan","email":"ali@hitec.edu.pk","password":"test123","role":"student","regNumber":"CE-21-045","department":"Computer Engineering"}'
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d '{"fullName":"Sample Student","email":"student@example.com","password":"test123","role":"student","regNumber":"S-001","department":"Computer Engineering"}'
 ```
 
 ## 2. Android setup
@@ -44,7 +56,7 @@ curl -X POST http://localhost:5000/api/auth/register \
 4. If testing on a **real phone**: change `BASE_URL` in `android/app/build.gradle` to your
    computer's LAN IP, e.g. `http://192.168.1.15:5000/api/`, and make sure phone + computer are
    on the same Wi-Fi.
-5. Run the app, log in with the account you registered above.
+5. Run the app, log in with an account you created above.
 
 ## What's wired up in v1
 - JWT auth, role stored in token (`student` / `teacher` / `admin`)
@@ -59,5 +71,3 @@ curl -X POST http://localhost:5000/api/auth/register \
 4. **Announcement composer** (teacher/admin) — `POST /api/announcements`, already live
 5. **User management** (admin) — reuse `/api/auth/register`
 6. Assignments, grades, fees — add new tables/routes following the `schema.sql` pattern
-
-Ask me to build any of these next and I'll wire it the same way as the Student announcements feed.
